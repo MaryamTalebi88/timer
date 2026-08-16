@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a0d" />
+    <title>شمارش‌گر صنعتی</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">T</span><span>تایمر صنعتی</span></div>
+        <div class="live"><i></i> سیستم آنلاین</div>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">TIME CONTROL UNIT / 01</p>
+        <h1>تا زمانِ هدف<br /><em>چقدر مانده؟</em></h1>
+        <p class="intro">یک تاریخ و ساعت انتخاب کن؛ زمان باقی‌مانده را دقیق و زنده ببین.</p>
+      </section>
+
+      <section class="control-panel" aria-label="تنظیم زمان هدف">
+        <div class="panel-label"><span>تنظیم زمان هدف</span><b>INPUT 01</b></div>
+        <div class="input-row">
+          <label>
+            <span>تاریخ</span>
+            <input id="dateInput" type="date" aria-label="تاریخ هدف" />
+          </label>
+          <label>
+            <span>ساعت</span>
+            <input id="timeInput" type="time" aria-label="ساعت هدف" />
+          </label>
+          <button id="startButton" type="button">شروع شمارش <span>←</span></button>
+        </div>
+        <div class="quick-actions">
+          <button type="button" data-offset="3600000">۱ ساعت دیگر</button>
+          <button type="button" data-offset="86400000">فردا</button>
+          <button type="button" data-offset="604800000">هفته بعد</button>
+        </div>
+      </section>
+
+      <section class="timer-area" aria-live="polite">
+        <div class="timer-header">
+          <span>زمان باقی‌مانده</span>
+          <span id="targetLabel">در انتظار زمان هدف</span>
+        </div>
+        <div class="timer-grid">
+          <article class="unit"><strong id="days">00</strong><span>روز</span><small>DAYS</small></article>
+          <article class="unit"><strong id="hours">00</strong><span>ساعت</span><small>HOURS</small></article>
+          <article class="unit"><strong id="minutes">00</strong><span>دقیقه</span><small>MINUTES</small></article>
+          <article class="unit seconds"><strong id="seconds">00</strong><span>ثانیه</span><small>SECONDS</small></article>
+        </div>
+        <p id="status" class="status">تاریخ و ساعت هدف را وارد کن.</p>
+      </section>
+
+      <section class="conversion">
+        <div><span>کل روزها</span><strong id="totalDays">۰</strong></div>
+        <div><span>کل ساعت‌ها</span><strong id="totalHours">۰</strong></div>
+        <div><span>کل دقیقه‌ها</span><strong id="totalMinutes">۰</strong></div>
+        <div><span>کل ثانیه‌ها</span><strong id="totalSeconds">۰</strong></div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
